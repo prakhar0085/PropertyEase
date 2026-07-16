@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-light text-brand-dark font-sans antialiased;
+  }
+  
+  /* Input elements formatting */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  select,
+  textarea {
+    @apply w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-slate-50 text-brand-dark placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-primary/15 focus:border-brand-primary transition duration-150;
+  }
+
+  /* Secondary button styling */
+  button {
+    @apply transition duration-150 active:scale-[0.98];
+  }
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom subtle scrollbar style */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f5; /* zinc-100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8; /* zinc-300 */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa; /* zinc-400 */
+}
+
+/* Infinite Marquee Keyframe Animations */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  105% {
+    /* Slight overshoot prevents gap flickers in some browsers */
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-fast {
+  animation: marquee 26s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee-reviews {
+  animation: marquee 50s linear infinite;
+}
+
