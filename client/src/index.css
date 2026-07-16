@@ -1,10 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  body, html, input, select, textarea, button, a, span, p, h1, h2, h3, h4, h5, h6, div, li, ul, label {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif !important;
+  }
+  
   body {
     @apply bg-brand-light text-brand-dark font-sans antialiased;
   }
@@ -25,6 +29,18 @@
   }
 }
 
+.hero-typography {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.hero-subtitle-typography {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
 
 html {
   scroll-behavior: smooth;

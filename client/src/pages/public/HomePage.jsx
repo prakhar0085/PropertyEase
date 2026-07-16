@@ -321,6 +321,25 @@ export default function HomePage() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [services, setServices] = useState([]);
+
+  // Dynamic Hero Adjective Rotation
+  const adjectives = ['Smartest', 'Fastest', 'Simplest', 'Trusted', 'Secure', 'Modern', 'Reliable', 'Effortless', 'Seamless', 'Smoothest', 'Easiest'];
+  const [currentAdj, setCurrentAdj] = useState(adjectives[0]);
+  const [animate, setAnimate] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAnimate(false);
+      setTimeout(() => {
+        setCurrentAdj((prev) => {
+          const currentIndex = adjectives.indexOf(prev);
+          return adjectives[(currentIndex + 1) % adjectives.length];
+        });
+        setAnimate(true);
+      }, 300);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, []);
   const [testimonials, setTestimonials] = useState([]);
   const [selectedSociety, setSelectedSociety] = useState(null);
   const [faqs, setFaqs] = useState([]);
@@ -425,13 +444,12 @@ export default function HomePage() {
           {/* Left Column - Hero Content (7 columns wide) */}
           <div className="lg:col-span-7 space-y-6 text-left flex flex-col items-start">
 
-            <h1 className="text-4xl md:text-5xl lg:text-5.5xl font-black leading-tight text-brand-dark tracking-tight select-none text-left">
-              The Easiest Way to <br />
-              Get <span className="text-[#09128c]">Property</span> <br />
-              <span className="text-[#09128c]">Documentation</span> Done
+             <h1 className="hero-typography text-4xl md:text-5xl lg:text-5.5xl text-brand-dark select-none text-left">
+              The <span className={`transition-opacity duration-300 inline-block text-[#09128c] ${animate ? 'opacity-100' : 'opacity-0'}`}>{currentAdj}</span> Way to Get <br />
+              Property Documentation Done
             </h1>
 
-            <p className="text-brand-slate text-sm md:text-base max-w-xl leading-relaxed font-semibold text-left">
+            <p className="hero-subtitle-typography text-brand-slate text-sm md:text-base max-w-xl font-semibold text-left">
               Simplify and expedite legal and statutory processes for your property.
             </p>
 
